@@ -1,16 +1,18 @@
 # aw-integration-builder
 
-Claude Code skills for building Atomicwork third-party integrations end-to-end — from API research to ESD wiring.
+Claude Code skills for building Atomicwork third-party integrations end-to-end — from API research to frontend wiring across all 4 repos.
 
 ## Skills
 
-| Skill | Description |
-|-------|-------------|
-| `aw-build-integration` | Orchestrator — runs all phases sequentially with review gates |
-| `aw-research-integration` | Phase 1: Research target API, auth methods, endpoints |
-| `aw-new-integration` | Phase 2: Scaffold TPS integration (proxy, client, migrations) |
-| `aw-add-integration-action` | Phase 3: Add actions (API operations) to the integration |
-| `aw-esd-integration-wiring` | Phase 4: Wire integration into ESD backend |
+| Skill | Description | Target Repo |
+|-------|-------------|-------------|
+| `aw-build-integration` | Orchestrator — runs all phases sequentially with review gates | All |
+| `aw-research-integration` | Phase 1: Research target API, auth methods, endpoints | None (output only) |
+| `aw-new-integration` | Phase 2: Scaffold TPS integration (proxy, client, migrations) | TPS |
+| `aw-add-integration-action` | Phase 3: Add actions (API operations) to the integration | TPS |
+| `aw-esd-integration-wiring` | Phase 4: Wire integration into ESD backend | ESD |
+| `aw-we-integration-wiring` | Phase 5: Wire integration into Workflow Engine | Workflow Engine |
+| `aw-fe-integration-wiring` | Phase 6: Wire integration into ESD Frontend | ESD Frontend |
 
 ## Usage
 
@@ -40,6 +42,8 @@ Or run individual phases:
 /aw-new-integration Zoom
 /aw-add-integration-action Zoom createMeeting
 /aw-esd-integration-wiring Zoom
+/aw-we-integration-wiring Zoom
+/aw-fe-integration-wiring Zoom
 ```
 
 ## Note
