@@ -1,0 +1,57 @@
+<!-- Template: OpenAPI Generator configuration for pom.xml -->
+<!-- Reference: Zoom's configuration in pom.xml -->
+<!-- Add these 2 execution blocks inside the openapi-generator-maven-plugin <executions> section -->
+
+<!-- Execution 1: Generate Java client library (for ESD to call TPS) -->
+<execution>
+    <id>{service}-client</id>
+    <goals>
+        <goal>generate</goal>
+    </goals>
+    <configuration>
+        <inputSpec>${project.basedir}/src/main/resources/openApi/integrations/v1/{service}.yaml</inputSpec>
+        <generatorName>java</generatorName>
+        <generateApiTests>false</generateApiTests>
+        <generateModelTests>false</generateModelTests>
+        <library>jersey3</library>
+        <output>${project.build.directory}/generated-sources/tps-{service}-client</output>
+        <artifactId>tps-{service}-client</artifactId>
+        <groupId>com.atomicwork.thirdpartyappintegration</groupId>
+        <artifactVersion>1.0.1</artifactVersion>
+        <generateApiDocumentation>false</generateApiDocumentation>
+        <generateModelDocumentation>false</generateModelDocumentation>
+        <configOptions>
+            <useJakartaEe>true</useJakartaEe>
+            <lombok>true</lombok>
+            <dateLibrary>java8</dateLibrary>
+            <useOptional>true</useOptional>
+            <packageName>com.atomicwork.thirdpartyappintegration.client.{service}</packageName>
+            <apiPackage>com.atomicwork.thirdpartyappintegration.client.{service}.api</apiPackage>
+            <modelPackage>com.atomicwork.thirdpartyappintegration.client.{service}.model</modelPackage>
+            <parentArtifactId>atomic-open-api-client-base</parentArtifactId>
+            <parentGroupId>com.atomicwork</parentGroupId>
+            <parentVersion>2.1.0-SNAPSHOT</parentVersion>
+        </configOptions>
+    </configuration>
+</execution>
+
+<!-- Execution 2: Generate Spring controller interfaces + DTOs (for TPS itself) -->
+<execution>
+    <id>{service}</id>
+    <goals>
+        <goal>generate</goal>
+    </goals>
+    <configuration>
+        <inputSpec>${project.basedir}/src/main/resources/openApi/integrations/v1/{service}.yaml</inputSpec>
+        <generatorName>spring</generatorName>
+        <packageName>com.atomicwork.thirdpartyappintegration</packageName>
+        <apiPackage>com.atomicwork.thirdpartyappintegration.controller.integrations.{service}</apiPackage>
+        <modelPackage>com.atomicwork.thirdpartyappintegration.dto.integrations.{service}</modelPackage>
+        <configOptions>
+            <useJakartaEe>true</useJakartaEe>
+            <dateLibrary>java8</dateLibrary>
+            <interfaceOnly>true</interfaceOnly>
+            <serializableModel>true</serializableModel>
+        </configOptions>
+    </configuration>
+</execution>
